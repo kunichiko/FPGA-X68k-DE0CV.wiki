@@ -142,4 +142,13 @@ DE0-CVに付属のUSBケーブルを接続して Windowsに接続すると、`US
 * Programmerの「Hardware Setup...」を押して、USB-Blasterを選択します。
   * USB-Blasterが選択肢に出てこない場合は、DE0-CVを認識していません。DE0-CVのスイッチが Progになっているか、電源が入っているか、USBケーブルがきちんと接続されているか、USB-Blasterのデバイスドライバがきちんとロードされているかなどを確認してください。
 * Programmerの「Mode」を「JTAG」から「Active Serial Programming」に変更します
-  * 変更すると、
+  * 変更すると、今設定されているデバイス一覧を全て消すか？と聞かれます。これは画面上に出ている構成を作り直すという話なのでOKします。
+* Programmerの中身が空になっているので、「Add File...」を押して、先ほど作成した .pof ファイルを選択します。
+* 「Program/Configure」の列にあるチェックボックスを全てONにして「Start」ボタンを押します。
+* 数分で書き込みが終わります
+
+![Programmer](wiki/images/Programmer.png)
+
+# 動作確認
+
+Programmerの書き込みが 100%になったら書き込み終了です。DE0-CVの電源を切り、スイッチを「Prog」から「Run」もどして電源を入れます。
