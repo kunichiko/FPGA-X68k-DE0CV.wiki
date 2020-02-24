@@ -26,7 +26,7 @@ Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと、
 ![うまくいった状態](wiki/images/Upgrade_IP_Components.png)
 
 その後2020/2/22版で同じように SLTASMI_PARALLELをアップグレードしたところ以下のように赤ばかりになってしまいました。しかし、このまま無視してビルドすると普通に起動できていますので、これで大丈夫なようです（詳細不明）。赤色に騙されて他のIPコアのアップグレードをしてしまったら起動できなかったので、やはり SLTASMI_PARALLELのアップグレードだけに留めておいたほうがよさそうです。
-![うまくいった状態](wiki/images/Upgrade_IP_Components.png)
+![うまくいった状態_200222版](wiki/images/Upgrade_IP_Components_200222.png)
 
 
 # CGROM.hexの用意
