@@ -138,4 +138,6 @@ DE0-CVに付属のUSBケーブルを接続して Windowsに接続すると、`US
 準備ができたら、Quartus Primeの「Tools」-「Programmer」メニューから Programmerを起動し、以下の準備を行います。
 
 * Programmerの「Hardware Setup...」を押して、USB-Blasterを選択します。
-  * USB-Blasterが選択肢に出てこない場合は、DE0-CVを認識していません。
+  * USB-Blasterが選択肢に出てこない場合は、DE0-CVを認識していません。DE0-CVのスイッチが Progになっているか、電源が入っているか、USBケーブルがきちんと接続されているか、USB-Blasterのデバイスドライバがきちんとロードされているかなどを確認してください。
+* Programmerの「Mode」を「JTAG」から「Active Serial Programming」に変更します
+  * 変更すると、
