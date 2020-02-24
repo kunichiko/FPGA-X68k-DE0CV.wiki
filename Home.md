@@ -23,6 +23,8 @@ Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと、
 
 該当行をダブルクリックするか、行を選択した状態で「Upgrade in Editor」を押すとアップグレードが実行できます。
 
+![うまくいった状態](wiki/images/Upgrade_IP_Components.png)
+
 # CGROM.hexの用意
 このアーカイブには、著作権に考慮してか、CGROM (Character Graphics ROM、漢字や平仮名などのフォントが格納されたROM) のデータが含まれていません。Windows用のソフトウェアエミュレータなどもCGROMはバンドルされておらず、ご自身で実機から吸い出すか、別の著作権的に問題のないフォントから生成するなどの手順が必要です。
 
