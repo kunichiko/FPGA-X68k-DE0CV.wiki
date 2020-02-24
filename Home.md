@@ -115,5 +115,7 @@ Quartus Primeの「File」-「Convert Programming File」を開きます。
 
 開いたダイアログで「Open Conversion Setup Data...」をクリックし、手順1で用意した `.cof` ファイルを開きます。
 
+![ダイアログの詳細](wiki/images/Convert_Programming_File_Dialog.png)
+
 # イメージの書き込み
 
