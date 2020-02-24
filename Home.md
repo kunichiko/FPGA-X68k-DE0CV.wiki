@@ -1,6 +1,11 @@
-Welcome to the FPGA-X68k wiki!
+DE0-CV版 FPGA X68000 (F68k) を動かすまでの手順書
 
-コンパイル手順
+# 機材の準備
+
+* Windows PC
+* DE0-CV
+* micro SDカード (2GB以下の古いもの)
+
 
 # QAR(Quartus Archive)ファイルのダウンロード
 
