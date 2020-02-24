@@ -14,8 +14,14 @@ Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと、
 
 展開されたアーカイブの中にある QPFファイルを開くとプロジェクトが開く。
 
-プーさんが使用されている Quartus Primeのバージョンが 18.1よりもふるいためか、IPコアのアップグレードをするように要求される。
+プーさんが使用されている Quartus Primeのバージョンが 18.1よりも古いためか、IPコアのアップグレードをするように要求される。
 最低限赤くなっているものだけアップグレードする（あまりやりすぎるとうまく動かなくなる）。
+
+私は以下のIPコアだけ更新しました。
+
+* asmicontの「ALTASMI_PARALLEL」
+
+該当行をダブルクリックするか、行を選択した状態で「Upgrade in Editor」を押すとアップグレードが実行できます。
 
 # CGROM.hexの用意
 このアーカイブには、著作権に考慮してか、CGROM (Character Graphics ROM、漢字や平仮名などのフォントが格納されたROM) のデータが含まれていません。Windows用のソフトウェアエミュレータなどもCGROMはバンドルされておらず、ご自身で実機から吸い出すか、別の著作権的に問題のないフォントから生成するなどの手順が必要です。
@@ -113,9 +119,23 @@ DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGA
 
 Quartus Primeの「File」-「Convert Programming File」を開きます。
 
-開いたダイアログで「Open Conversion Setup Data...」をクリックし、手順1で用意した `.cof` ファイルを開きます。
+開いたダイアログで「Open Conversion Setup Data...」をクリックし、手順1で用意した `.cof` ファイルを開きます。すると、以下のような状態になるかと思います。
 
 ![ダイアログの詳細](wiki/images/Convert_Programming_File_Dialog.png)
 
-# イメージの書き込み
+上記画像は「Advanced..」ボタンを押した状態です。このダイアログで「Disable EPCS/EPCQ ID Check」が黒くなっているのを確認してください。
 
+確認したら親ダイアログで「Generate」ボタンを押せば `.pof` ファイルが生成されます。
+
+# .pofファイルの書き込み
+
+DE0-CVの左側にあるスイッチを `Run` から `Prog` に変更して電源を入れます（電源を入れ直します）。すると、基板が書き込みモードになります。
+
+DE0-CVに付属のUSBケーブルを接続して Windowsに接続すると、`USB-Blaster`というUSB機器が認識されます。（初めて使用する場合はUSBドライバを入れる必要があるかも？）
+
+本来、Intel(Altera)のFPGAやコンフィギュレーションフラッシュROMを扱うためには、純正の USB-Blasterという何万円もするケーブルが必要です。しかし、DE0-CVは基板上に USB-Blaster相当の回路を最初から持っているため、USBケーブルで接続するだけでFPGAやフラッシュROMの読み書きができてしまいます（便利！）。
+
+準備ができたら、Quartus Primeの「Tools」-「Programmer」メニューから Programmerを起動し、以下の準備を行います。
+
+* Programmerの「Hardware Setup...」を押して、USB-Blasterを選択します。
+  * USB-Blasterが選択肢に出てこない場合は、DE0-CVを認識していません。
