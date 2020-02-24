@@ -16,17 +16,23 @@ DE0-CV版 FPGA X68000 (F68k) を動かすまでの手順書
 * FDD DRIVE SWAPPER+ (FDX68をX68000の実機に接続し、ドライブ番号やモード切り替えをスイッチ一つでできるようにするためのアダプタ基板）
 * F68k用 I/O基板 (@kunichiko製作中)
 
-# QAR(Quartus Archive)ファイルのダウンロード
+# 準備編
 
-プーさんのWebサイトからF68kの QARファイルをダウンロードしてくる。
+## Quartus Prime のインストール
 
-# Quartus Primeで QARファイルを開く
+今回は Quartus Prime 18.1 (64bit Windows版)を使用しました。
 
-Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと、どのフォルダに展開するか聞かれるので、適当なカークディレクトリを指定する。すると、Quartusが QARを解凍して展開してくれる。
+## QAR(Quartus Archive)ファイルのダウンロードと展開
 
-# Quartus Primeで QPF(Quartus Project File)ファイルを開く
+プーさんのWebサイトからF68kの QARファイルをダウンロードしてきます。
 
-展開されたアーカイブの中にある QPFファイルを開くとプロジェクトが開く。
+QARファイルを今後作業するディレクトリに移動しておくと今後の作業が楽になります。
+
+Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと(QARファイルをダブルクリックしてもOK)、どのフォルダに展開するか聞かれるので、適当なカークディレクトリを指定します。すると、Quartusが QARを解凍して展開してくれます。
+
+## Quartus Primeで QPF(Quartus Project File)ファイルを開き、プロジェクトを展開する
+
+展開されたアーカイブの中にある QPFファイルを開くとプロジェクトが開きます。
 
 プーさんが使用されている Quartus Primeのバージョンが 18.1よりも古いためか、IPコアのアップグレードをするように要求される。
 最低限赤くなっているものだけアップグレードする（あまりやりすぎるとうまく動かなくなる）。
@@ -43,14 +49,14 @@ Quartus Prime (今日時点で 18.1を使用) で QARファイルを開くと、
 ![うまくいった状態_200222版](wiki/images/Upgrade_IP_Components_200222.png)
 
 
-# CGROM.hexの用意
+## CGROM.hexの用意
 このアーカイブには、著作権に考慮してか、CGROM (Character Graphics ROM、漢字や平仮名などのフォントが格納されたROM) のデータが含まれていません。Windows用のソフトウェアエミュレータなどもCGROMはバンドルされておらず、ご自身で実機から吸い出すか、別の著作権的に問題のないフォントから生成するなどの手順が必要です。
 
 例えば、[XM6](http://yohkai.no-ip.info/x680x0/XM6.htm) などであれば、`XM6Util.exe`を使うとWindowsのフォントを使って CGROMもどきを生成することが可能ですので、そちらのデータをF68kに流用できます。
 
 FPGAから利用するためにはFPGAのコンフィギュレーションROMの中にCGROMのデータを書き込む必要があるのですが、そのためには、バイナリをインテルHEX形式に変換する必要があります。
 
-## CGROM.BINを CGROM.HEXに変換する方法(例)
+### CGROM.BINを CGROM.HEXに変換する方法(例)
 
 Windows環境での例です：
 
@@ -66,11 +72,13 @@ Windows環境での例です：
 
 出来上がった `CGROM.hex` をQuartusのプロジェクトディレクトリ内にある `BIOS` フォルダの下に移動してください。(`IPLROM.hex`があるフォルダです)
 
-# コンパイル
+# ビルド編
+
+## コンパイル
 
 QuartusでStart Compilationをクリック
 
-# POF(Programmer Object File)ファイルの生成
+## POF(Programmer Object File)ファイルの生成
 
 DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGAの回路構成はFPGAに外付けされているフラッシュメモリに書き込まれていて、電源起動時にそれが読み出される仕組みになっています。このフラッシュメモリに書き込むためのイメージファイルが POFファイルです。
 
@@ -82,7 +90,7 @@ DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGA
 
 この３つを合体させて１つのPOFファイルを作る必要があります。
 
-## 手順1 .cof (Conversion Setup File) を確認 
+### 手順1 .cof (Conversion Setup File) を確認 
 
 この３つをどのように合成するかを設定するかを決める設定ファイルが　`.cof` ファイルです。プーさんの readmeによると、`X68k_DE0CV.cof` を使うように指示がありますが、中身を見ると、F68kには関係のない(と思われる) PC8801や PC9801関連のイメージについての設定も含まれています。
 
@@ -135,7 +143,7 @@ DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGA
 </cof>
 ```
 
-## 手順2 変換の実行
+### 手順2 変換の実行
 
 Quartus Primeの「File」-「Convert Programming File」を開きます。
 
@@ -147,7 +155,9 @@ Quartus Primeの「File」-「Convert Programming File」を開きます。
 
 確認したら親ダイアログで「Generate」ボタンを押せば `.pof` ファイルが生成されます。
 
-# .pofファイルの書き込み
+# 実機への書き込み編
+
+## .pofファイルの書き込み
 
 DE0-CVの左側にあるスイッチを `Run` から `Prog` に変更して電源を入れます（電源を入れ直します）。すると、基板が書き込みモードになります。
 
@@ -167,7 +177,7 @@ DE0-CVに付属のUSBケーブルを接続して Windowsに接続すると、`US
 
 ![Programmer](wiki/images/Programmer.png)
 
-# 動作確認
+# 動作確認編
 
 Programmerの書き込みが 100%になったら書き込み終了です。DE0-CVの電源を切り、スイッチを「Prog」から「Run」にもどし、VGA端子にモニタを繋ぎ、PS/2ポートにキーボードを接続して電源を入れます。うまくいけば「エラーが発生しました」という X68000の表示が出てくるはずです。
 
