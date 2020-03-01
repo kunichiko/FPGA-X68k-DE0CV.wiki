@@ -15,6 +15,7 @@ DE0-CV版 FPGA X68000 (F68k) を動かすまでの手順書
 * FDX68 (ラズパイFDDエミュレータ)
 * FDD DRIVE SWAPPER+ (FDX68をX68000の実機に接続し、ドライブ番号やモード切り替えをスイッチ一つでできるようにするためのアダプタ基板）
 * F68k用 I/O基板 (@kunichiko製作中)
+  * 回路図及び基板データは別リポジトリ([FPGA-X68k-DE0CV-IO](https://github.com/kunichiko/FPGA-X68k-DE0CV-IO))で公開しています。
 
 # 準備編
 
