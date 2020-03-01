@@ -23,8 +23,8 @@ DE0-CV版 FPGA X68000 (F68k) を動かすまでの手順書
 
 今回は Quartus Prime ライト・エディション 18.1 (64bit Windows版)を使用しました。
 
-インテルの公式サイトから Quartus Prime ライト・エディションをダウンロードしてインストールしてください。
-https://www.intel.co.jp/content/www/jp/ja/software/programmable/quartus-prime/download.html
+[インテルの公式サイト](https://www.intel.co.jp/content/www/jp/ja/software/programmable/quartus-prime/download.html
+)から Quartus Prime ライト・エディションをダウンロードしてインストールしてください。
 
 ## プロジェクト一式の準備
 
