@@ -4,6 +4,7 @@ DE0-CV版 FPGA X68000 (F68k) を動かすまでの手順書
 
 * Windows PC (64bit OSが必要です。32bitだと Quartus Primeが動作しません）
 * DE0-CV
+  * [Digi-Key](https://www.digikey.jp/products/ja?mpart=P0192&v=771)で税込19,000円ほど
 * PS/2キーボード
 * VGAケーブルとVGAディスプレイ (HDMIを接続するには工作が必要なのでまだ試せていない)
 * micro SDカード (2GB以下の古いもの)
