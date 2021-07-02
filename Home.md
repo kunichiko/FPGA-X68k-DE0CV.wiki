@@ -119,7 +119,7 @@ QuartusでStart Compilationをクリック
 
 ## POF(Programmer Object File)ファイルの生成
 
-DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGAの回路構成はFPGAに外付けされているフラッシュメモリに書き込まれていて、電源起動時にそれが読み出される仕組みになっています。このフラッシュメモリに書き込むためのイメージファイルが POFファイルです。
+DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGAの回路構成はFPGAに外付けされているフラッシュメモリに書き込まれていて、電源起動時にそれが読み出される仕組みになっています。このフラッシュメモリは **コンフィギュレーションROM** と呼ばれていて、そこに書き込むためのイメージファイルが POFファイルです。
 
 今回、F68kを構成するためには、POFファイルに以下の３つが含まれている必要があります。
 
@@ -128,6 +128,12 @@ DE0-CVは Intel(Altera)の Cyclone VというFPGAを搭載しています。FPGA
 * CGROMイメージ
 
 この３つを合体させて１つのPOFファイルを作る必要があります。
+
+コンフィギュレーションROM の容量は8Mバイトありますが、その内訳を以下の図に表しました。
+
+![コンフィギュレーションROMのメモリマップ](wiki/images/Configuration_ROM_Mapping.png)
+
+先頭7MバイトはFPGAの回路情報の格納用にし(実際にはそんなに大きくないです)、最後の1MバイトをIPLROMとCGROMの格納領域にしています。実はよく見るとこの最後の1Mの領域の構成は、X68000の実機のメモリ空間の最後の1Mバイト(0xF00000〜0xFFFFF番地)と同じ構成になっています。
 
 ### 手順1 .cof (Conversion Setup File) を確認 
 
