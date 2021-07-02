@@ -100,7 +100,7 @@ Gitの操作に慣れている方は、[本リポジトリ](https://github.com/k
 Windows環境での例です：
 
 * CGROMのバイナリデータを `CGROM.tmp` として保存 (実機がある場合は、実機から吸い出してください)
-* http://elm-chan.org/fsw.htmlから「汎用HEXファイル変換ツール」をダウンロード
+* http://elm-chan.org/fsw.html から「汎用HEXファイル変換ツール」をダウンロード
 * 上記ツールを適当なフォルダに展開
 * 同じフォルダに `CGROM.tmp` を転送
 * 以下のコマンドを実施
